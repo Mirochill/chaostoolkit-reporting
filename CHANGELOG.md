@@ -2,6 +2,11 @@
 
 ## [Unreleased][]
 
+### Fixed
+
+- Avoid the deprecated `datetime.utcfromtimestamp()` call when formatting
+  Prometheus chart labels.
+
 [Unreleased]: https://github.com/chaostoolkit/chaostoolkit-reporting/compare/0.18.0...HEAD
 
 ## [0.18.0][] - 2024-12-02

@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import tempfile
 from base64 import b64encode
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from importlib.metadata import version, PackageNotFoundError
 from typing import Any, Dict, List
 
@@ -470,9 +470,11 @@ def generate_chart_from_prometheus(run: Run, export_format: str):
             # now we have our range of abscissa, let's map those
             # timestamps to formatted strings
             x = sorted(list(x))
-            fromts = datetime.utcfromtimestamp
             chart.x_labels = [
-                fromts(v).strftime("%Y-%m-%d\n %H:%M:%S") for v in x
+                datetime.fromtimestamp(v, timezone.utc).strftime(
+                    "%Y-%m-%d\n %H:%M:%S"
+                )
+                for v in x
             ]
             chart.x_labels_major = chart.x_labels[::10]
             chart.title = "Query -  {}".format(
