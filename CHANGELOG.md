@@ -133,8 +133,8 @@
     changes slightly the report that was produced. [#16][16]
 
     ```
-    $ chaos report --export-format=pdf journal1.json journal2.json report.pdf
-    $ chaos report --export-format=pdf journal*.json report.pdf
+    chaos report --export-format=pdf journal1.json journal2.json report.pdf
+    chaos report --export-format=pdf journal*.json report.pdf
     ```
 
 [16]: https://github.com/chaostoolkit/chaostoolkit-reporting/issues/16

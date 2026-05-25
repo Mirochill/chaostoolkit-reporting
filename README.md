@@ -22,7 +22,7 @@ PDF or HTML document.
 Install this package as any other Python packages:
 
 ```console
-$ pip install -U chaostoolkit-reporting
+pip install -U chaostoolkit-reporting
 ```
 
 Notice that this draws a few [dependencies][deps]:
@@ -40,25 +40,25 @@ Once installed, a new `report` subcommand will be made available to the
 `chaos` command, use it as follows:
 
 ```console
-$ chaos report --export-format=html5 journal.json report.html
+chaos report --export-format=html5 journal.json report.html
 ```
 
 or, for a PDF document:
 
 ```console
-$ chaos report --export-format=pdf journal.json report.pdf
+chaos report --export-format=pdf journal.json report.pdf
 ```
 
 You can also generate a single report from many journals at once:
 
 ```console
-$ chaos report --export-format=pdf journal-1.json journal-2 journal-3 report.pdf
+chaos report --export-format=pdf journal-1.json journal-2 journal-3 report.pdf
 ```
 
 Or more succinctly:
 
 ```console
-$ chaos report --export-format=pdf journal-*.json report.pdf
+chaos report --export-format=pdf journal-*.json report.pdf
 ```
 
 ## Download a Docker Image
@@ -70,7 +70,7 @@ pull. You can install `Docker` from the [Docker Hub][dockerhub].
 [dockerhub]: https://hub.docker.com/search?q=&type=edition&offering=community
 
 ```console
-$ docker pull chaostoolkit/reporting
+docker pull chaostoolkit/reporting
 ```
 
 ### Use a Docker container
@@ -80,7 +80,7 @@ file, generated during an experiment run, can be found. To check for this you ca
 
 
 ```console
-$ ls
+ls
 ```
 
 And you should see the `journal.json` file:
@@ -92,7 +92,7 @@ journal.json
 Now you can run the docker command:
 
 ```console
-$ docker run \
+docker run \
     --user `id -u` \
     -v `pwd`:/tmp/result \
     -it \
@@ -102,7 +102,7 @@ $ docker run \
 This will create `chaostoolkit.log` and `report.pdf` files in this directory.
 
 ```console
-$ ls
+ls
 ```
 
 ```
@@ -120,14 +120,14 @@ The default command of the image is equivalent to running this without a
 container:
 
 ```console
-$ chaos report --export-format=pdf journal.json report.pdf
+chaos report --export-format=pdf journal.json report.pdf
 ```
 
 If you wish to override that command, pass the `chaos report` parameters as
 follows:
 
 ```console
-$ docker run \
+docker run \
     --user `id -u` \
     -v `pwd`:/tmp/result \
     -it \
@@ -138,7 +138,7 @@ $ docker run \
 And the same files will be created:
 
 ```console
-$ ls
+ls
 ```
 
 ```

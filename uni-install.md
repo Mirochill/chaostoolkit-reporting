@@ -18,20 +18,20 @@ That's enough to produce HTML reports, but if you'd like to produce `.pdf` repor
 The best way to install `latex` is to use Homebrew to grab `basictex`:
 
 ```
-$ brew install basictex
+brew install basictex
 ```
 
 Then use `ls /usr/local/Caskroom/basictex/` to see the actual directory the package resides in. Finally use the `open` command to run that Mac OS X package installer, for example:
 
 ```
-$ open /usr/local/Caskroom/basictex/2017.0607/mactex-basictex-20170607.pkg
+open /usr/local/Caskroom/basictex/2017.0607/mactex-basictex-20170607.pkg
 ```
 
 ### For Debian/Ubuntu
 We recommend using `sudo` to install the following packages:
 
 ```
-$ sudo apt-get install texlive-latex-base \
+sudo apt-get install texlive-latex-base \
     texlive-fonts-recommended \
     texlive-fonts-extra \
     texlive-latex-extra \
@@ -50,4 +50,4 @@ Once the installer has completed, you should then be able to produce `.pdf` repo
 
   ```RuntimeError: Python is not installed as a framework. The Mac OS X backend will not be able to function correctly if Python is not installed as a framework.```
 
-  In this case, run the following: `$ echo "backend: TkAgg" >> ~/.matplotlib/matplotlibrc`
+  In this case, run the following: `echo "backend: TkAgg" >> ~/.matplotlib/matplotlibrc`
